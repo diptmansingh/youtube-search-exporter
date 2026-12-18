@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YouTube Search Exporter - User Guide</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial,
+          sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background: #f8f9fa;
+        padding: 20px;
+      }
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: white;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        color: #ff0000;
+        font-size: 2.2em;
+        margin-bottom: 10px;
+        border-bottom: 3px solid #ff0000;
+        padding-bottom: 15px;
+      }
+      .subtitle {
+        color: #666;
+        font-size: 1.1em;
+        margin-bottom: 30px;
+      }
+      h2 {
+        color: #ff0000;
+        font-size: 1.4em;
+        margin-top: 30px;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #eee;
+      }
+      h3 {
+        color: #333;
+        font-size: 1.1em;
+        margin-top: 20px;
+        margin-bottom: 10px;
+      }
+      .step {
+        background: #f8f9fa;
+        border-left: 4px solid #ff0000;
+        padding: 15px 20px;
+        margin: 15px 0;
+        border-radius: 0 8px 8px 0;
+      }
+      .step-number {
+        display: inline-block;
+        background: #ff0000;
+        color: white;
+        width: 28px;
+        height: 28px;
+        line-height: 28px;
+        text-align: center;
+        border-radius: 50%;
+        font-weight: bold;
+        margin-right: 10px;
+        font-size: 0.9em;
+      }
+      .warning-box {
+        background: #fff3cd;
+        border-left: 4px solid #ffc107;
+        padding: 15px 20px;
+        margin: 20px 0;
+        border-radius: 0 8px 8px 0;
+      }
+      .warning-box strong {
+        color: #856404;
+      }
+      .info-box {
+        background: #d1ecf1;
+        border-left: 4px solid #17a2b8;
+        padding: 15px 20px;
+        margin: 20px 0;
+        border-radius: 0 8px 8px 0;
+      }
+      .info-box strong {
+        color: #0c5460;
+      }
+      .success-box {
+        background: #d4edda;
+        border-left: 4px solid #28a745;
+        padding: 15px 20px;
+        margin: 20px 0;
+        border-radius: 0 8px 8px 0;
+      }
+      .success-box strong {
+        color: #155724;
+      }
+      code {
+        background: #f4f4f4;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-family: "Courier New", monospace;
+        font-size: 0.9em;
+      }
+      ul {
+        margin-left: 25px;
+        margin-top: 10px;
+      }
+      li {
+        margin-bottom: 8px;
+      }
+      .footer {
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 1px solid #eee;
+        text-align: center;
+        color: #999;
+        font-size: 0.9em;
+      }
+      .screenshot-placeholder {
+        background: #e9ecef;
+        border: 2px dashed #adb5bd;
+        padding: 30px;
+        text-align: center;
+        color: #6c757d;
+        border-radius: 8px;
+        margin: 15px 0;
+        font-style: italic;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 15px 0;
+      }
+      th,
+      td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+      }
+      th {
+        background: #f8f9fa;
+        font-weight: 600;
+      }
+      .antivirus-steps {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 8px;
+        margin: 15px 0;
+      }
+      .antivirus-steps ol {
+        margin-left: 25px;
+      }
+      .antivirus-steps li {
+        margin-bottom: 12px;
+      }
+      @media print {
+        body {
+          background: white;
+          padding: 0;
+        }
+        .container {
+          box-shadow: none;
+          max-width: 100%;
+        }
+        .no-print {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>YouTube Search Exporter</h1>
+      <p class="subtitle">
+        A simple desktop app to export YouTube search results to Excel.<br />Version
+        1.0 | For Windows, Mac & Linux
+      </p>
+
+      <!-- WHAT IS IT -->
+      <h2>What Does This App Do?</h2>
+      <p>
+        This app lets you search YouTube and export the results into a clean
+        Excel file (.xlsx) containing:
+      </p>
+      <ul>
+        <li>
+          <strong>Video details:</strong> Title, URL, description, upload date,
+          duration, views, likes, comments
+        </li>
+        <li>
+          <strong>Channel details:</strong> Name, URL, subscriber count, total
+          views, total videos, country
+        </li>
+        <li>
+          <strong>Thumbnail links:</strong> Direct URLs to video and channel
+          thumbnails
+        </li>
+      </ul>
+      <p>
+        Perfect for research, content analysis, competitor tracking, or building
+        video databases.
+      </p>
+
+      <div class="info-box">
+        <strong>Privacy First:</strong> Your data never leaves your computer.
+        The app connects directly from your PC to YouTube's servers. No cloud
+        storage, no tracking, no analytics.
+      </div>
+
+      <!-- BEFORE YOU START -->
+      <h2>Before You Start: Get a Free API Key</h2>
+      <p>
+        The app needs a <strong>YouTube Data API v3 key</strong> to fetch data.
+        This is free from Google and takes about 5 minutes to set up. Each user
+        gets their own key and quota.
+      </p>
+
+      <div class="step">
+        <span class="step-number">1</span>
+        <strong>Go to Google Cloud Console</strong><br />
+        Open your browser and visit:
+        <code>https://console.cloud.google.com/</code><br />
+        Sign in with your Google account.
+      </div>
+
+      <div class="step">
+        <span class="step-number">2</span>
+        <strong>Create a New Project</strong><br />
+        Click the project dropdown at the top (it may say "Select a
+        project").<br />
+        Click <strong>"New Project"</strong>, give it a name like "YouTube
+        Exporter", and click <strong>Create</strong>.
+      </div>
+
+      <div class="step">
+        <span class="step-number">3</span>
+        <strong>Enable the YouTube Data API</strong><br />
+        In the search bar at the top, type
+        <strong>"YouTube Data API v3"</strong> and click it.<br />
+        Click the <strong>"Enable"</strong> button. Wait a few seconds for it to
+        activate.
+      </div>
+
+      <div class="step">
+        <span class="step-number">4</span>
+        <strong>Create Your API Key</strong><br />
+        Go to <strong>Credentials</strong> in the left menu.<br />
+        Click <strong>"Create Credentials"</strong> at the top, then select
+        <strong>"API Key"</strong>.<br />
+        A popup will appear with your key.
+        <strong>Copy it immediately</strong> and keep it safe.
+      </div>
+
+      <div class="step">
+        <span class="step-number">5</span>
+        <strong>Paste the Key Into the App</strong><br />
+        Open YouTube Search Exporter, paste your key into the
+        <strong>"YouTube API Key"</strong> field, and you're ready to go!
+      </div>
+
+      <div class="warning-box">
+        <strong>Important:</strong> Do NOT share your API key with others. If
+        someone else uses it, they will use up your daily quota. Each person
+        should create their own key.
+      </div>
+
+      <!-- HOW TO USE -->
+      <h2>How to Use the App</h2>
+
+      <div class="step">
+        <span class="step-number">1</span>
+        <strong>Launch the App</strong><br />
+        Double-click <code>YouTubeSearchExporter.exe</code> (Windows) or the app
+        icon (Mac/Linux).
+      </div>
+
+      <div class="step">
+        <span class="step-number">2</span>
+        <strong>Enter Your API Key</strong><br />
+        Paste your key into the <strong>"YouTube API Key"</strong> field. Check
+        <strong>"Remember my API key"</strong> if you don't want to paste it
+        every time.
+      </div>
+
+      <div class="step">
+        <span class="step-number">3</span>
+        <strong>Enter Your Search Query</strong><br />
+        Type what you want to search. Example:
+        <code>machine learning tutorial</code>,
+        <code>cooking recipes 2026</code>, <code>product review</code>.
+      </div>
+
+      <div class="step">
+        <span class="step-number">4</span>
+        <strong>Adjust Settings (Optional)</strong><br />
+        <strong>Max Results:</strong> Choose 5 to 50 videos per search.<br />
+        <strong>Sort By:</strong> Relevance, Date, Rating, View Count, or Title.
+      </div>
+
+      <div class="step">
+        <span class="step-number">5</span>
+        <strong>Click "Export to Excel"</strong><br />
+        The app will show a progress bar while it fetches data from YouTube.
+        This takes 10-30 seconds depending on your internet speed.
+      </div>
+
+      <div class="step">
+        <span class="step-number">6</span>
+        <strong>Save Your File</strong><br />
+        Once complete, click <strong>"Save Excel File"</strong> and choose where
+        to save it on your computer. The filename is automatically generated
+        with the search term and date.
+      </div>
+
+      <div class="success-box">
+        <strong>Done!</strong> Open the .xlsx file in Microsoft Excel, Google
+        Sheets, or any spreadsheet app. All 25 columns of data are ready for
+        analysis.
+      </div>
+
+      <!-- LIMITATIONS -->
+      <h2>Quota & Limitations</h2>
+      <p>Google gives you a free daily quota. Here's what you need to know:</p>
+
+      <table>
+        <tr>
+          <th>Limit</th>
+          <th>Details</th>
+        </tr>
+        <tr>
+          <td>~100 searches/day</td>
+          <td>You can run about 100 search queries per day.</td>
+        </tr>
+        <tr>
+          <td>50 results max</td>
+          <td>Each search returns up to 50 videos (YouTube's hard limit).</td>
+        </tr>
+        <tr>
+          <td>10,000 units/day</td>
+          <td>Additional quota for fetching video and channel details.</td>
+        </tr>
+        <tr>
+          <td>Resets at midnight PT</td>
+          <td>
+            Quota resets at midnight Pacific Time (California time), not your
+            local time.
+          </td>
+        </tr>
+        <tr>
+          <td>Hidden data</td>
+          <td>
+            Some channels hide subscriber counts and some videos hide likes.
+            These show as 0.
+          </td>
+        </tr>
+      </table>
+
+      <div class="info-box">
+        <strong>Tip:</strong> If you hit the limit, wait until midnight PT
+        (about 8 hours behind IST, 9 hours behind during daylight saving). Or
+        create a second Google Cloud project with a new API key.
+      </div>
+
+      <!-- ANTIVIRUS -->
+      <h2>Antivirus Flagging the App? Here's How to Fix It</h2>
+      <p>
+        Because this app was packaged with <strong>PyInstaller</strong> (a tool
+        that bundles Python into a single .exe), some antivirus programs may
+        incorrectly flag it as suspicious. This is a known false positive and
+        the app is completely safe.
+      </p>
+
+      <h3>For Windows Defender (Windows Security)</h3>
+      <div class="antivirus-steps">
+        <ol>
+          <li>
+            When Windows Defender blocks the app, click
+            <strong>"More info"</strong> on the warning screen.
+          </li>
+          <li>Click <strong>"Run anyway"</strong> at the bottom.</li>
+          <li>
+            If the app was quarantined:<br />
+            &nbsp;&nbsp;a. Open <strong>Windows Security</strong> (search in
+            Start menu).<br />
+            &nbsp;&nbsp;b. Go to <strong>Virus & threat protection</strong> →
+            <strong>Protection history</strong>.<br />
+            &nbsp;&nbsp;c. Find the entry for
+            <code>YouTubeSearchExporter.exe</code>.<br />
+            &nbsp;&nbsp;d. Click the dropdown and select
+            <strong>"Restore"</strong> or
+            <strong>"Allow on device"</strong>.<br />
+            &nbsp;&nbsp;e. Click <strong>"Actions"</strong> →
+            <strong>"Allow"</strong>.
+          </li>
+          <li>
+            To prevent future blocks, add an exclusion:<br />
+            &nbsp;&nbsp;a. In Windows Security, go to
+            <strong>Virus & threat protection</strong> →
+            <strong>Manage settings</strong>.<br />
+            &nbsp;&nbsp;b. Scroll to <strong>Exclusions</strong> and click
+            <strong>"Add or remove exclusions"</strong>.<br />
+            &nbsp;&nbsp;c. Click <strong>"Add an exclusion"</strong> →
+            <strong>"File"</strong>.<br />
+            &nbsp;&nbsp;d. Select your
+            <code>YouTubeSearchExporter.exe</code> file.
+          </li>
+        </ol>
+      </div>
+
+      <h3>
+        For Third-Party Antivirus (Norton, McAfee, Avast, Kaspersky, etc.)
+      </h3>
+      <div class="antivirus-steps">
+        <ol>
+          <li>
+            Open your antivirus software and look for
+            <strong>Quarantine</strong>, <strong>Threat History</strong>, or
+            <strong>Detected Items</strong>.
+          </li>
+          <li>Find <code>YouTubeSearchExporter.exe</code> in the list.</li>
+          <li>
+            Select it and click <strong>"Restore"</strong>,
+            <strong>"Allow"</strong>, or <strong>"Trust this file"</strong>.
+          </li>
+          <li>
+            Add the file or its folder to your antivirus
+            <strong>whitelist/exclusions</strong> to prevent future scans.<br />
+            &nbsp;&nbsp;• <strong>Norton:</strong> Settings → Antivirus → Scans
+            and Risks → Exclusions<br />
+            &nbsp;&nbsp;• <strong>McAfee:</strong> Real-Time Scanning → Excluded
+            Files<br />
+            &nbsp;&nbsp;• <strong>Avast:</strong> Menu → Settings →
+            Exceptions<br />
+            &nbsp;&nbsp;• <strong>Kaspersky:</strong> Settings → Additional →
+            Threats and Exclusions → Manage exclusions
+          </li>
+        </ol>
+      </div>
+
+      <div class="warning-box">
+        <strong>Why does this happen?</strong> PyInstaller works by extracting a
+        temporary Python environment when the app runs. Some antivirus
+        heuristics flag this behavior because malware also uses similar
+        techniques. The app itself contains no viruses, no network calls to
+        unknown servers, and no data collection.
+      </div>
+
+      <!-- TROUBLESHOOTING -->
+      <h2>Troubleshooting</h2>
+
+      <h3>"Invalid API Key or Bad Request"</h3>
+      <ul>
+        <li>
+          Make sure you copied the entire API key (it's a long string of letters
+          and numbers).
+        </li>
+        <li>
+          Ensure the <strong>YouTube Data API v3</strong> is enabled in your
+          Google Cloud project.
+        </li>
+        <li>Check that there are no extra spaces before or after the key.</li>
+      </ul>
+
+      <h3>"Quota Exceeded"</h3>
+      <ul>
+        <li>
+          You have used your daily limit. Wait until midnight Pacific Time (PT).
+        </li>
+        <li>
+          Create a new Google Cloud project with a fresh API key for immediate
+          access.
+        </li>
+      </ul>
+
+      <h3>"Access Forbidden"</h3>
+      <ul>
+        <li>
+          Your API key may have restrictions. Go to Google Cloud Console →
+          Credentials → click your key → remove any IP or referrer restrictions,
+          or add your computer's IP.
+        </li>
+      </ul>
+
+      <h3>"No results found"</h3>
+      <ul>
+        <li>Try a broader or different search term.</li>
+        <li>Check your internet connection.</li>
+      </ul>
+
+      <h3>App doesn't open or crashes immediately</h3>
+      <ul>
+        <li>
+          Make sure you extracted all files from the zip (don't run from inside
+          the zip).
+        </li>
+        <li>
+          Try running as Administrator (right-click → Run as administrator).
+        </li>
+        <li>
+          Check if your antivirus quarantined the file (see Antivirus section
+          above).
+        </li>
+        <li>
+          On Windows, ensure you have the
+          <strong>Microsoft Visual C++ Redistributable</strong> installed (most
+          PCs already have this).
+        </li>
+      </ul>
+
+      <h3>Excel file won't open</h3>
+      <ul>
+        <li>
+          Make sure you have Microsoft Excel, LibreOffice Calc, or Google Sheets
+          installed.
+        </li>
+        <li>
+          The file is in .xlsx format (modern Excel), not .xls (old format).
+        </li>
+      </ul>
+
+      <!-- FAQ -->
+      <h2>Frequently Asked Questions</h2>
+
+      <p>
+        <strong>Q: Is this free?</strong><br />
+        A: Yes, completely free. The app itself is free, and the YouTube API is
+        free up to the daily quota limits.
+      </p>
+
+      <p>
+        <strong>Q: Do I need to install Python?</strong><br />
+        A: No, not if you are using the .exe version. The .exe is a standalone
+        file that includes everything it needs.
+      </p>
+
+      <p>
+        <strong>Q: Can I search more than 50 results?</strong><br />
+        A: Not in one search. The YouTube API hard-limits search results to 50
+        per call. You can run multiple searches with different queries or sort
+        orders.
+      </p>
+
+      <p>
+        <strong>Q: Is my API key safe?</strong><br />
+        A: Yes. The key is stored only on your computer in a local config file.
+        It is never sent to any external server, cloud service, or third party.
+      </p>
+
+      <p>
+        <strong>Q: Can I use this on Mac or Linux?</strong><br />
+        A: Yes, but you need to run the Python script directly (not the .exe).
+        Install Python 3.9+, run
+        <code>pip install -r requirements_pyqt.txt</code>, then
+        <code>python youtube_search_exporter_pyqt.py</code>.
+      </p>
+
+      <p>
+        <strong>Q: Why do some channels show 0 subscribers?</strong><br />
+        A: YouTube allows channels to hide their subscriber count. When hidden,
+        the API returns 0. This is not a bug.
+      </p>
+
+      <p>
+        <strong>Q: Can I share this app with my team?</strong><br />
+        A: Yes, share the .exe file freely. Each team member must create their
+        own API key to avoid sharing quota.
+      </p>
+
+      <!-- DATA EXPORTED -->
+      <h2>What Data Is Exported?</h2>
+      <p>
+        The Excel file contains <strong>25 columns</strong> organized into Video
+        and Channel data:
+      </p>
+
+      <h3>Video Data (14 columns)</h3>
+      <ul>
+        <li>Video URL, Video Title, Video Description</li>
+        <li>Upload Date, Upload DateTime</li>
+        <li>Duration (ISO format, Seconds, Formatted HH:MM:SS)</li>
+        <li>Has Captions, Category ID, Thumbnail URL</li>
+        <li>Video Views, Video Likes, Video Comments</li>
+      </ul>
+
+      <h3>Channel Data (11 columns)</h3>
+      <ul>
+        <li>Channel Name, Channel ID, Channel URL, Custom Channel URL</li>
+        <li>Channel Description, Channel Country, Channel Created</li>
+        <li>Channel Subscribers, Channel Total Views, Channel Total Videos</li>
+        <li>Channel Thumbnail URL</li>
+      </ul>
+
+      <div class="footer">
+        <p>YouTube Search Exporter v1.0 | Built by Diptman Singh</p>
+        <p>For support, contact the person who shared this app with you.</p>
+      </div>
+    </div>
+  </body>
+</html>
